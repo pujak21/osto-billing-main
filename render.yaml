@@ -1,0 +1,29 @@
+services:
+  # ======================
+  # Backend (Go API)
+  # ======================
+  - type: web
+    name: osto-backend
+    env: go
+    rootDir: backend
+    buildCommand: "go build -o main ."
+    startCommand: "./main"
+    plan: free
+    envVars:
+      - key: PORT
+        value: 10000
+      - key: DATABASE_URL
+        sync: false   # isko Render UI me manually daalna hoga
+
+  # ======================
+  # Frontend (React + Vite)
+  # ======================
+  - type: web
+    name: osto-frontend
+    env: static
+    rootDir: .
+    buildCommand: "npm install && npm run build"
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://osto-backend.onrender.com

@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Dark, sober background */
+body {
+  background: linear-gradient(135deg, #0f172a, #1e293b); /* slate/dark navy gradient */
+  color: #f1f5f9; /* light text */
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+}
+
+/* Ensure cards stand out */
+.card {
+  @apply bg-gradient-to-r from-gray-800 to-gray-900 text-white shadow-xl rounded-xl;
+}
